@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Maha Uddin — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #6ee7b7;
+    --accent2: #a78bfa;
+    --accent3: #f9a8d4;
+    --text: #e8e8f0;
+    --text-muted: #7a7a94;
+    --text-dim: #3a3a52;
+    --heading: 'Syne', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== NOISE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--heading);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--text);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ===== HAMBURGER ===== */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-muted);
+    transition: all 0.3s;
+  }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      gap: 1.2rem;
+    }
+    .hamburger { display: flex; }
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* ===== HOME ===== */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .home-grid { grid-template-columns: 1fr; text-align: center; }
+    .home-photo-wrap { order: -1; }
+  }
+
+  /* Background glow */
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    opacity: 0.18;
+  }
+
+  .glow-orb-1 {
+    width: 600px; height: 600px;
+    background: var(--accent2);
+    top: -200px; left: -200px;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+
+  .glow-orb-2 {
+    width: 400px; height: 400px;
+    background: var(--accent);
+    bottom: -100px; right: -100px;
+    animation: drift 10s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(40px, 30px); }
+  }
+
+  .home-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+
+  .home-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-title {
+    font-family: var(--heading);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  h1.hero-title .accent { color: var(--accent); }
+  h1.hero-title .accent2 { color: var(--accent2); }
+
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 6px;
+    font-family: var(--body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+  }
+
+  .btn-primary:hover { background: #4ade80; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Photo */
+  .home-photo-wrap {
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .photo-frame {
+    position: relative;
+    width: 340px;
+    height: 400px;
+  }
+
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  .photo-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    border: 1px solid var(--border);
+  }
+
+  .photo-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .photo-inner img.loaded { display: block; }
+
+  .photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .photo-placeholder svg { width: 48px; height: 48px; opacity: 0.4; }
+
+  .photo-placeholder p { font-size: 0.85rem; color: var(--text-dim); }
+
+  .photo-upload-btn {
+    padding: 0.5rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--body);
+  }
+
+  .photo-upload-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  #photo-file { display: none; }
+
+  /* Decorative corner tag */
+  .photo-tag {
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+    background: var(--accent);
+    color: #0a0a0f;
+    font-family: var(--heading);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    z-index: 2;
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 40px;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  h2.section-title {
+    font-family: var(--heading);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--surface); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .about-text p {
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .stat-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--accent); }
+  .stat-num { font-family: var(--heading); font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+  .about-links { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateX(4px); }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg { width: 16px; height: 16px; }
+
+  .contact-info { flex: 1; }
+  .contact-info .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); }
+  .contact-info .value { font-size: 0.9rem; color: var(--text-muted); transition: color 0.2s; }
+  .contact-link:hover .value { color: var(--accent); }
+
+  /* Editable fields */
+  .editable {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed var(--text-dim);
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0 0.25rem;
+    outline: none;
+    transition: border-color 0.2s;
+    min-width: 180px;
+  }
+
+  .editable:focus { border-bottom-color: var(--accent); }
+  .editable::placeholder { color: var(--text-dim); }
+
+  /* ===== EXPERIENCE ===== */
+  #experience { background: var(--bg); }
+
+  .exp-header-block {
+    margin-bottom: 3rem;
+  }
+
+  .project-showcase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .project-showcase-header {
+    padding: 2rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .project-showcase-header h3 {
+    font-family: var(--heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .project-tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+
+  .tech-tag {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    background: rgba(110, 231, 183, 0.08);
+    color: var(--accent);
+    border: 1px solid rgba(110, 231, 183, 0.2);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .tech-tag.purple {
+    background: rgba(167, 139, 250, 0.08);
+    color: var(--accent2);
+    border-color: rgba(167, 139, 250, 0.2);
+  }
+
+  .project-date-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .project-showcase-body {
+    padding: 2rem 2.5rem;
+  }
+
+  .project-section-title {
+    font-family: var(--heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+  }
+
+  /* Accordion */
+  .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .accordion-item:hover { border-color: rgba(110,231,183,0.3); }
+
+  .accordion-trigger {
+    width: 100%;
+    background: var(--surface2);
+    border: none;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    text-align: left;
+    transition: background 0.2s;
+    gap: 1rem;
+  }
+
+  .accordion-trigger:hover { background: rgba(110,231,183,0.05); }
+
+  .accordion-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: rgba(110,231,183,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .accordion-item.open .accordion-icon { transform: rotate(45deg); }
+
+  .accordion-content {
+    display: none;
+    padding: 1.2rem 1.5rem;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  .accordion-item.open .accordion-content { display: block; }
+
+  .accordion-content p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 0.75rem;
+  }
+
+  .accordion-content p:last-child { margin-bottom: 0; }
+
+  .accordion-content ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .accordion-content ul li {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.75;
+    padding: 0.3rem 0 0.3rem 1.2rem;
+    position: relative;
+  }
+
+  .accordion-content ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* Video demo area */
+  .video-demo-area {
+    margin-top: 1.5rem;
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .video-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .video-placeholder svg { opacity: 0.3; }
+
+  .video-placeholder p {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .video-btn {
+    padding: 0.5rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: var(--body);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .video-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .video-container { display: none; }
+  .video-container iframe, .video-container video {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 8px;
+    border: none;
+    background: #000;
+  }
+
+  .video-url-input {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .video-url-input input {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .video-url-input input:focus { border-color: var(--accent); }
+  .video-url-input input::placeholder { color: var(--text-dim); }
+
+  /* Other experience entries */
+  .exp-list { margin-top: 3rem; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) { .exp-item { grid-template-columns: 1fr; gap: 0.5rem; } }
+
+  .exp-date {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    padding-top: 0.2rem;
+    line-height: 1.5;
+  }
+
+  .exp-content h4 {
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .exp-content .org {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    padding: 0.25rem 0 0.25rem 1.2rem;
+    position: relative;
+    line-height: 1.7;
+  }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--text-dim); }
+
+  /* ===== TOOLBOX ===== */
+  #toolbox { background: var(--surface); }
+
+  .toolbox-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    padding: 0.5rem 1.2rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text-muted);
+    font-family: var(--body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: #0a0a0f;
+    border-color: var(--accent);
+  }
+
+  .tab-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .tool-grid {
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 1rem;
+  }
+
+  .tool-grid.active { display: grid; }
+
+  .tool-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .tool-card:hover {
+    border-color: rgba(110,231,183,0.3);
+    transform: translateY(-3px);
+    color: var(--text);
+    background: rgba(110,231,183,0.04);
+  }
+
+  .tool-card img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    filter: brightness(0.85);
+    transition: filter 0.2s;
+  }
+
+  .tool-card:hover img { filter: brightness(1.1); }
+
+  /* ===== PROJECTS ===== */
+  #projects { background: var(--bg); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .project-card:hover {
+    border-color: rgba(110,231,183,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .project-card-video {
+    aspect-ratio: 16/9;
+    background: var(--surface2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-card-video video,
+  .project-card-video iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    display: none;
+  }
+
+  .project-card-video video.loaded,
+  .project-card-video iframe.loaded { display: block; }
+
+  .video-upload-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: var(--surface2);
+    transition: background 0.2s;
+  }
+
+  .video-upload-overlay:hover { background: rgba(110,231,183,0.04); }
+
+  .play-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(110,231,183,0.1);
+    border: 1px solid rgba(110,231,183,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 1.2rem;
+    padding-left: 3px;
+    transition: all 0.2s;
+  }
+
+  .project-card:hover .play-icon {
+    background: rgba(110,231,183,0.2);
+    transform: scale(1.1);
+  }
+
+  .project-card-body { padding: 1.5rem; }
+
+  .project-card-title {
+    font-family: var(--heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .project-card-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+  }
+
+  .project-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+  }
+
+  .modal-header h3 { font-family: var(--heading); font-size: 1.1rem; font-weight: 700; }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { border-color: var(--accent3); color: var(--accent3); }
+
+  .modal-body { padding: 2rem; }
+
+  .modal-video-area {
+    aspect-ratio: 16/9;
+    background: var(--surface2);
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-video-area video,
+  .modal-video-area iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    object-fit: cover;
+    display: none;
+  }
+
+  .modal-video-area video.loaded,
+  .modal-video-area iframe.loaded { display: block; }
+
+  .modal-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  footer .footer-name {
+    font-family: var(--heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  footer p {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .footer-links a {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">MAHA<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#toolbox">Toolbox</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== HOME ===== -->
+<section id="home">
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="container">
+    <div class="home-grid">
+      <div class="home-content reveal">
+        <p class="home-eyebrow">Software Developer &amp; Technical PM</p>
+        <h1 class="hero-title">
+          Hi, I'm <span class="accent">Maha</span><br/>
+          <span class="accent2">Uddin</span>
+        </h1>
+        <p class="hero-tagline">
+          Full-stack developer and technical project manager with hands-on experience shipping production-grade internal tooling used by real engineering teams.<br/><br/>
+          <strong style="color:var(--text)">Assistant Coach @ YouthTank</strong><br/>
+          <strong style="color:var(--text)">Software Engineer Intern @ JustAir</strong><br/>
+          <strong style="color:var(--text)">Developing a Map App for Joe Louis Greenway Partnership</strong><br/><br/>
+          <span style="color:var(--accent);font-weight:500">Wayne State University CS '29</span>
+        </p>
+        <div class="hero-cta">
+          <a href="#experience" class="btn btn-primary">View My Work</a>
+          <a href="#about" class="btn btn-outline">About Me</a>
+        </div>
+      </div>
+
+      <div class="home-photo-wrap reveal">
+        <div class="photo-frame">
+          <div class="photo-inner" id="photoInner">
+            <img id="profilePhoto" src="profile.jpg" alt="Maha Uddin" class="loaded"/>
+            <div class="photo-placeholder" id="photoPlaceholder" style="display:none">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <p>Add your photo</p>
+              <button class="photo-upload-btn" onclick="document.getElementById('photo-file').click()">
+                Upload Photo
+              </button>
+              <input type="file" id="photo-file" accept="image/*" onchange="handlePhotoUpload(event)"/>
+            </div>
+          </div>
+          <div class="photo-tag">CS '29</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-label">About</p>
+        <h2 class="section-title">Builder. Thinker.<br/>Problem Solver.</h2>
+
+        <p>I'm a Computer Science student at <strong>Wayne State University</strong> (expected May 2029) currently working as a <strong>Software Developer Intern at JustAir</strong>, where I build full-stack internal tooling and contribute to data engineering initiatives.</p>
+
+        <p>I operate at the intersection of <strong>backend engineering and product thinking</strong> — comfortable designing 3-tier backend architectures and async workflows, but equally fluent in the tradeoff conversations, phased roadmaps, and stakeholder communication that make products actually ship.</p>
+
+        <p>My background spans full-stack development (MERN/PERN), MongoDB Atlas administration, REST API design, OAuth 2.0, and technical project management. I've shipped tools actively used by engineering teams, built during real work hours on real infrastructure.</p>
+
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Years of Development</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">8</div>
+            <div class="stat-label">Engineers Served</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-links reveal">
+        <p class="section-label" style="margin-bottom:1.2rem">Connect</p>
+        <a class="contact-link" id="email-link" href="mailto:mahau1833@gmail.com">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div class="contact-info">
+            <div class="label">Email</div>
+            <div class="value" id="email-display">mahau1833@gmail.com</div>
+          </div>
+        </a>
+
+        <a class="contact-link" id="linkedin-link" href="#" target="_blank">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent2)">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </div>
+          <div class="contact-info">
+            <div class="label">LinkedIn</div>
+            <div class="value">
+              <input class="editable" id="linkedin-input" placeholder="your LinkedIn URL" onchange="updateLink('linkedin-link','linkedin-input')" style="font-size:0.9rem;color:var(--text-muted)"/>
+            </div>
+          </div>
+        </a>
+
+        <a class="contact-link" id="github-link" href="#" target="_blank">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--text-muted)">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+            </svg>
+          </div>
+          <div class="contact-info">
+            <div class="label">GitHub</div>
+            <div class="value">
+              <input class="editable" id="github-input" placeholder="your GitHub URL" onchange="updateLink('github-link','github-input')" style="font-size:0.9rem;color:var(--text-muted)"/>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience">
+  <div class="container">
+    <div class="exp-header-block reveal">
+      <p class="section-label">Experience</p>
+      <h2 class="section-title">What I've Built<br/>& Shipped</h2>
+    </div>
+
+    <!-- FEATURED PROJECT -->
+    <div class="project-showcase reveal">
+      <div class="project-showcase-header">
+        <div>
+          <h3>MongoDB Atlas Sandbox Deployment Tool</h3>
+          <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.2rem">Software Developer Intern · JustAir</div>
+          <div class="project-tech-tags">
+            <span class="tech-tag">MERN Stack</span>
+            <span class="tech-tag">MongoDB Atlas API</span>
+            <span class="tech-tag">OAuth 2.0</span>
+            <span class="tech-tag purple">Express.js</span>
+            <span class="tech-tag purple">React / Vite</span>
+            <span class="tech-tag">REST API</span>
+            <span class="tech-tag purple">Async Job Queue</span>
+          </div>
+        </div>
+        <div class="project-date-badge">Jul 2025 — Present</div>
+      </div>
+
+      <div class="project-showcase-body">
+        <div class="project-section-title">Project Overview</div>
+        <p style="color:var(--text-muted);font-size:0.9rem;line-height:1.85;margin-bottom:2rem">
+          An internal developer tooling platform built for JustAir's engineering team — automating multi-stage MongoDB Atlas sandbox environment provisioning that previously required hours of manual work. The tool sequences cluster creation, snapshot retrieval from production, and point-in-time restore jobs via an async job queue, and is now embedded in the active workflow of <strong style="color:var(--text)">8 engineers</strong>.
+        </p>
+
+        <!-- ACCORDIONS -->
+        <div class="project-section-title">Technical Deep Dive</div>
+
+        <div class="accordion-item open">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span>⚙️ &nbsp;Architecture &amp; Backend Engineering</span>
+            <div class="accordion-icon">+</div>
+          </button>
+          <div class="accordion-content">
+            <ul>
+              <li>Architected a 3-tier backend (routes → services → Atlas API layer) with custom middleware for token lifecycle management — including automatic Bearer token refresh on 401 responses and a 5-minute expiry buffer to prevent mid-request token invalidation.</li>
+              <li>Implemented an async job queue using in-memory JavaScript <code style="background:var(--surface2);padding:0 0.3rem;border-radius:3px;font-size:0.8rem;color:var(--accent)">Map</code> storage to handle multi-minute cluster deployment workflows — enabling the React frontend to poll job status at 5-second intervals without blocking HTTP connections or hitting browser timeout limits.</li>
+              <li>Built a complete cluster orchestration engine sequencing MongoDB Atlas API calls: cluster creation → snapshot retrieval from production → automated point-in-time restore jobs.</li>
+              <li>Developed a RESTful API surface across 5 route modules: <code style="background:var(--surface2);padding:0 0.3rem;border-radius:3px;font-size:0.8rem;color:var(--accent)">/auth, /clusters, /snapshots, /restore-test, /sandboxes</code> with consistent error response schemas and Atlas-specific HTTP status mapping.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span>🛡️ &nbsp;Production Safety &amp; Auth Engineering</span>
+            <div class="accordion-icon">+</div>
+          </button>
+          <div class="accordion-content">
+            <ul>
+              <li>Engineered multi-layer production safety controls including regex-based cluster name validation blocking <code style="background:var(--surface2);padding:0 0.3rem;border-radius:3px;font-size:0.8rem;color:var(--accent3)">PROD*, PRODUCTION*, MAIN*, LIVE*</code> patterns.</li>
+              <li>Enforced automatic <code style="background:var(--surface2);padding:0 0.3rem;border-radius:3px;font-size:0.8rem;color:var(--accent)">SANDBOX-</code> prefix and 409 duplicate-detection check with race condition handling.</li>
+              <li>Resolved a critical OAuth authentication failure caused by expired service account client secrets — implemented environment variable validation at server startup with <code style="background:var(--surface2);padding:0 0.3rem;border-radius:3px;font-size:0.8rem;color:var(--accent)">process.exit(1)</code> on missing credentials to prevent silent runtime failures.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span>📋 &nbsp;Technical PM &amp; Decision-Making</span>
+            <div class="accordion-icon">+</div>
+          </button>
+          <div class="accordion-content">
+            <ul>
+              <li>Led end-to-end delivery, defining MVP scope and prioritizing a stateless async architecture over Redis-dependent alternatives — reducing infrastructure complexity and accelerating time-to-ship.</li>
+              <li>Evaluated synchronous vs. asynchronous API patterns; selected in-memory job queue that eliminated browser HTTP timeout constraints without adding infrastructure dependencies.</li>
+              <li>Scoped a phased roadmap: shipped backend infrastructure and async deployment engine as Phase 1, with React frontend dashboard queued as Phase 2 — prioritizing backend stability before UI investment.</li>
+              <li>Coordinated teammate onboarding via setup docs including <code style="background:var(--surface2);padding:0 0.3rem;border-radius:3px;font-size:0.8rem;color:var(--accent)">.env.example</code> templates, Atlas service account guides, and Postman collection validation workflows.</li>
+              <li>Managed Git collaboration across divergent branches, resolving merge conflicts and standardizing environment file handling to prevent credential exposure in version control.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" onclick="toggleAccordion(this)">
+            <span>📊 &nbsp;Impact &amp; Outcomes</span>
+            <div class="accordion-icon">+</div>
+          </button>
+          <div class="accordion-content">
+            <ul>
+              <li>Reduced manual sandbox setup from hours to a single API call — now serving a team of 8 engineers in JustAir's active workflow.</li>
+              <li>Eliminated a class of production safety incidents by encoding business constraints (protect live data) as formal system constraints at the API validation layer.</li>
+              <li>Demonstrated PM-level tradeoff reasoning as a freshman — evaluating async architecture decisions, sequencing a phased roadmap, and translating business requirements into technical specifications.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Video Demo Section -->
+        <div style="margin-top:2rem">
+          <div class="project-section-title">Project Demo</div>
+          <div class="video-demo-area" id="mainDemoArea">
+            <div class="video-placeholder" id="mainDemoPlaceholder">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <p>Add a video walkthrough of your project</p>
+              <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap">
+                <button class="video-btn" onclick="showVideoInput('mainVideoUrlRow')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                  Paste YouTube / Loom URL
+                </button>
+                <button class="video-btn" onclick="document.getElementById('mainVideoFile').click()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Upload Video File
+                </button>
+              </div>
+              <div class="video-url-input" id="mainVideoUrlRow" style="display:none">
+                <input type="text" placeholder="https://youtube.com/watch?v=... or https://loom.com/share/..." id="mainVideoUrl"/>
+                <button class="video-btn" onclick="embedMainVideo()">Add</button>
+              </div>
+              <input type="file" id="mainVideoFile" accept="video/*" style="display:none" onchange="handleMainVideoFile(event)"/>
+            </div>
+            <div class="video-container" id="mainVideoContainer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTHER EXPERIENCE -->
+    <div class="exp-list reveal">
+      <div class="exp-item">
+        <div class="exp-date">Sep 2024<br/>Jun 2025</div>
+        <div class="exp-content">
+          <h4>Student Engineer, Engineering Practicum</h4>
+          <div class="org">YouthTank, Detroit</div>
+          <ul class="exp-bullets">
+            <li>Applied full-stack development using the PERN stack (PostgreSQL, Express, React, Node.js) for end-to-end product delivery.</li>
+            <li>Developed a text-based interactive data analysis tool integrating dynamic database queries to evaluate job market outcomes across college majors.</li>
+            <li>Awarded 2nd place in a competitive hackathon for building a web application that empowers users to assess and develop tech-relevant skills.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Jun 2024<br/>Aug 2024</div>
+        <div class="exp-content">
+          <h4>Cybersecurity Analyst</h4>
+          <div class="org">Little Caesars Enterprises · Ilitch Holdings, Detroit</div>
+          <ul class="exp-bullets">
+            <li>Developed engaging interactive activities, including Jeopardy-style games, to promote Cybersecurity Awareness Month.</li>
+            <li>Gained expertise in delivering targeted employee training to address social engineering vulnerabilities.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Sep 2023<br/>Jun 2024</div>
+        <div class="exp-content">
+          <h4>Student Engineer</h4>
+          <div class="org">Google Code Next, Detroit</div>
+          <ul class="exp-bullets">
+            <li>Built meaningful professional relationships with Google software engineers and business professionals, enhancing industry insight and technical communication abilities.</li>
+            <li>Leveraged and experimented with LLMs to automate complex tasks and drive problem-solving, showcasing rapid adaptation to AI-driven technologies.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOOLBOX ===== -->
+<section id="toolbox">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Skills</p>
+      <h2 class="section-title">Technical Toolbox</h2>
+      <p style="color:var(--text-muted);margin-bottom:2.5rem;max-width:500px">Tools, languages, and technologies I use to build reliable, production-grade software.</p>
+    </div>
+
+    <div class="toolbox-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-fullstack')">Full-Stack</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-db')">Database &amp; APIs</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-tools')">Dev Tools</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-pm')">Project Mgmt</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-certs')">Certifications</button>
+    </div>
+
+    <div class="tool-grid active reveal" id="tab-fullstack">
+      <div class="tool-card"><img src="https://img.icons8.com/?size=100&id=PXTY4q2Sq2lG&format=png&color=ffffff" alt="JS"/><span>JavaScript</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/color/96/react-native.png" alt="React"/><span>React</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/color/96/nodejs.png" alt="Node"/><span>Node.js</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/fluency/96/express-js.png" alt="Express"/><span>Express.js</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/?size=100&id=v8RpPQUwv0N8&format=png&color=ffffff" alt="HTML"/><span>HTML</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/?size=100&id=7gdY5qNXaKC0&format=png&color=ffffff" alt="CSS"/><span>CSS</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/?size=100&id=Pd2x9GWu9ovX&format=png&color=ffffff" alt="Java"/><span>Java</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/?size=100&id=TpULddJc4gTh&format=png&color=ffffff" alt="C++"/><span>C++</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/color/96/python--v1.png" alt="Python"/><span>Python</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/ios-filled/96/ffffff/sql.png" alt="SQL"/><span>SQL</span></div>
+    </div>
+
+    <div class="tool-grid" id="tab-db">
+      <div class="tool-card"><img src="https://img.icons8.com/color/96/mongodb.png" alt="MongoDB"/><span>MongoDB Atlas</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/color/96/postgreesql.png" alt="PostgreSQL"/><span>PostgreSQL</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/external-flat-juicy-fish/96/external-postman-api-flat-flat-juicy-fish.png" alt="Postman"/><span>Postman</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/?size=100&id=Ov4kJCn8JtAH&format=png&color=ffffff" alt="REST"/><span>REST APIs</span></div>
+      <div class="tool-card" style="font-size:0.72rem;color:var(--accent)">
+        <span style="font-size:1.6rem;font-family:var(--heading);font-weight:800">OAuth</span>
+        <span>OAuth 2.0</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.2rem;font-family:var(--heading);font-weight:800;color:var(--accent2)">Atlas API</span>
+        <span>Atlas REST API</span>
+      </div>
+    </div>
+
+    <div class="tool-grid" id="tab-tools">
+      <div class="tool-card"><img src="https://img.icons8.com/ios-glyphs/96/ffffff/github.png" alt="GitHub"/><span>GitHub</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/color/96/git.png" alt="Git"/><span>Git</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/color/96/visual-studio-code-2019.png" alt="VS Code"/><span>VS Code</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/color/96/figma.png" alt="Figma"/><span>Figma</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/?size=100&id=x7XMNGh2vdqA&format=png&color=ffffff" alt="Vite"/><span>Vite</span></div>
+      <div class="tool-card"><img src="https://img.icons8.com/windows/96/ffffff/phpmyadmin.png" alt="Postman"/><span>API Testing</span></div>
+    </div>
+
+    <div class="tool-grid" id="tab-pm">
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.8rem">🗂️</span>
+        <span>Kanban Boards</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.8rem">🔄</span>
+        <span>Agile Planning</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.8rem">📄</span>
+        <span>Technical Docs</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.8rem">🧩</span>
+        <span>Wireframing</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.8rem">🗺️</span>
+        <span>Product Roadmaps</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.8rem">🎯</span>
+        <span>Stakeholder Comm.</span>
+      </div>
+    </div>
+
+    <div class="tool-grid" id="tab-certs">
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.6rem">🏅</span>
+        <span>CompTIA A+</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.6rem">🏅</span>
+        <span>IT Specialist – Networking</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.6rem">🏅</span>
+        <span>IT Specialist – Cybersecurity</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.6rem">🏅</span>
+        <span>IC3 Digital Literacy GS6 L3</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.6rem">🏅</span>
+        <span>TestOut PC Pro</span>
+      </div>
+      <div class="tool-card" style="font-size:0.72rem">
+        <span style="font-size:1.6rem">🏅</span>
+        <span>TestOut IT Fundamentals</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Portfolio</p>
+      <h2 class="section-title">Projects</h2>
+      <p style="color:var(--text-muted);margin-bottom:1rem;max-width:520px">Click any project to see the full walkthrough and demo. Add your own video demos below.</p>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <!-- PROJECT 1 -->
+      <div class="project-card" onclick="openModal('modal-atlas')">
+        <div class="project-card-video" id="card-atlas-video">
+          <div class="video-upload-overlay" id="card-atlas-overlay">
+            <div class="play-icon">▶</div>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin:0">MongoDB Atlas Tool</p>
+          </div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-title">
+            MongoDB Atlas Sandbox Tool
+            <span style="font-size:0.75rem;color:var(--accent);font-family:var(--body);font-weight:500">JustAir</span>
+          </div>
+          <p class="project-card-desc">Full-stack internal developer tooling platform automating sandbox environment provisioning for 8 engineers — reducing setup from hours to a single API call.</p>
+          <div class="project-card-tags">
+            <span class="tech-tag">MERN</span>
+            <span class="tech-tag">OAuth 2.0</span>
+            <span class="tech-tag purple">Atlas API</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2: ProfessioNest -->
+      <div class="project-card" onclick="openModal('modal-professionest')">
+        <div class="project-card-video">
+          <div class="video-upload-overlay">
+            <div class="play-icon">▶</div>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin:0">ProfessioNest</p>
+          </div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-title">
+            ProfessioNest
+            <span style="font-size:0.75rem;color:var(--accent2);font-family:var(--body);font-weight:500">YouthTank</span>
+          </div>
+          <p class="project-card-desc">A centralized platform helping learners tailor study habits and resource discovery based on career goals — organized by field and skill.</p>
+          <div class="project-card-tags">
+            <span class="tech-tag">PERN Stack</span>
+            <span class="tech-tag purple">PostgreSQL</span>
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Express</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3: Eye Tracking Mouse -->
+      <div class="project-card" onclick="openModal('modal-eyetracking')">
+        <div class="project-card-video">
+          <div class="video-upload-overlay">
+            <div class="play-icon">▶</div>
+            <p style="font-size:0.78rem;color:var(--text-dim);margin:0">Eye-Controlled Mouse</p>
+          </div>
+        </div>
+        <div class="project-card-body">
+          <div class="project-card-title">
+            Eye-Controlled Mouse
+            <span style="font-size:0.75rem;color:var(--accent);font-family:var(--body);font-weight:500">CV / AI</span>
+          </div>
+          <p class="project-card-desc">Real-time vision-based mouse control using eye movements. Gaze moves the cursor; blinks trigger clicks. Built with OpenCV, MediaPipe FaceMesh, and PyAutoGUI.</p>
+          <div class="project-card-tags">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag purple">MediaPipe</span>
+            <span class="tech-tag">OpenCV</span>
+            <span class="tech-tag purple">PyAutoGUI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD PROJECT CARD -->
+      <div class="project-card" style="cursor:default;border-style:dashed;background:transparent" onclick="addProject()">
+        <div style="height:100%;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;padding:2rem;text-align:center">
+          <div style="width:48px;height:48px;border-radius:50%;border:1px dashed var(--text-dim);display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:1.5rem">+</div>
+          <p style="color:var(--text-dim);font-size:0.85rem">Add a project</p>
+          <p style="color:var(--text-dim);font-size:0.75rem;opacity:0.6">Click to create a new project card</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Atlas Modal -->
+<div class="modal-overlay" id="modal-atlas">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>MongoDB Atlas Sandbox Deployment Tool</h3>
+      <button class="modal-close" onclick="closeModal('modal-atlas')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-video-area" id="modal-atlas-video-area">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.75rem;color:var(--text-dim)" id="modal-atlas-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <p style="font-size:0.82rem;margin:0">Add your video demo</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center">
+            <button class="video-btn" onclick="showVideoInput('atlas-url-row')">Paste URL</button>
+            <button class="video-btn" onclick="document.getElementById('atlas-file').click()">Upload File</button>
+          </div>
+          <div class="video-url-input" id="atlas-url-row" style="display:none">
+            <input type="text" id="atlas-url" placeholder="YouTube / Loom URL"/>
+            <button class="video-btn" onclick="embedModalVideo('atlas')">Add</button>
+          </div>
+          <input type="file" id="atlas-file" accept="video/*" style="display:none" onchange="handleModalVideoFile(event,'atlas')"/>
+        </div>
+        <video id="atlas-video-el" controls></video>
+        <iframe id="atlas-iframe-el" allowfullscreen></iframe>
+      </div>
+      <div class="modal-desc">
+        <p>An internal developer tooling platform built at JustAir, automating multi-stage MongoDB Atlas sandbox environment provisioning. The tool is actively used by 8 engineers and reduces manual setup from hours to a single API call via an async job queue architecture.</p>
+        <p style="margin-top:0.75rem"><strong style="color:var(--accent)">Key highlights:</strong> 3-tier backend architecture, OAuth 2.0 client credentials flow, async in-memory job queue, 5-route RESTful API, multi-layer production safety controls, and phased delivery roadmap.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ProfessioNest Modal -->
+<div class="modal-overlay" id="modal-professionest">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>ProfessioNest</h3>
+      <button class="modal-close" onclick="closeModal('modal-professionest')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-video-area" id="modal-professionest-video-area">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.75rem;color:var(--text-dim)" id="professionest-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <p style="font-size:0.82rem;margin:0">Add your video demo</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center">
+            <button class="video-btn" onclick="showVideoInput('professionest-url-row')">Paste URL</button>
+            <button class="video-btn" onclick="document.getElementById('professionest-file').click()">Upload File</button>
+          </div>
+          <div class="video-url-input" id="professionest-url-row" style="display:none">
+            <input type="text" id="professionest-url" placeholder="https://youtu.be/_5tOq7kSGsc?si=BUH-Ngwsv51F_WcT"/>
+            <button class="video-btn" onclick="embedModalVideo('professionest')">Add</button>
+          </div>
+          <input type="file" id="professionest-file" accept="video/*" style="display:none" onchange="handleModalVideoFile(event,'professionest')"/>
+        </div>
+        <video id="professionest-video-el" controls></video>
+        <iframe id="professionest-iframe-el" allowfullscreen></iframe>
+      </div>
+      <div class="modal-desc">
+        <p style="color:var(--accent);font-weight:600;margin-bottom:0.5rem">Full-Stack Web App · PERN Stack</p>
+        <p>ProfessioNest is a centralized platform that helps learners tailor their study habits and resource discovery based on their career goals. By organizing study materials by field and skill, it empowers users to focus on their aspirations without wasting time searching for relevant tools.</p>
+
+        <p style="margin-top:1rem;color:var(--text);font-weight:500">Key Features</p>
+        <ul style="list-style:none;padding:0;margin-top:0.5rem">
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative">
+            <span style="position:absolute;left:0;color:var(--accent)">→</span> Explore careers displayed as clickable cards leading to skill-specific resources
+          </li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative">
+            <span style="position:absolute;left:0;color:var(--accent)">→</span> Skill cards with curated study advice and learning links
+          </li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative">
+            <span style="position:absolute;left:0;color:var(--accent)">→</span> Navigation: Home → Career → Skills → Resources
+          </li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative">
+            <span style="position:absolute;left:0;color:var(--accent)">→</span> PostgreSQL schema with Express API for backend filtering
+          </li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative">
+            <span style="position:absolute;left:0;color:var(--accent)">→</span> React Router views, modular resource cards, About Us component
+          </li>
+        </ul>
+
+        <p style="margin-top:1rem;color:var(--text);font-weight:500">Target Users</p>
+        <p style="color:var(--text-muted);font-size:0.88rem">High school seniors, college students seeking career alignment, career-changers, and lifelong learners.</p>
+
+        <p style="margin-top:1rem;color:var(--text);font-weight:500">Revenue Model</p>
+        <p style="color:var(--text-muted);font-size:0.88rem">Freemium — core features free, with premium personalized roadmaps and community mentorship planned for future phases.</p>
+
+        <div style="margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="tech-tag">React</span><span class="tech-tag purple">PostgreSQL</span><span class="tech-tag">Express</span><span class="tech-tag purple">Node.js</span><span class="tech-tag">React Router</span><span class="tech-tag purple">REST API</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Eye Tracking Mouse Modal -->
+<div class="modal-overlay" id="modal-eyetracking">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Eye-Controlled Mouse Using Computer Vision</h3>
+      <button class="modal-close" onclick="closeModal('modal-eyetracking')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-video-area" id="modal-eye-video-area">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0.75rem;color:var(--text-dim)" id="eyetracking-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <p style="font-size:0.82rem;margin:0">Add your video demo</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center">
+            <button class="video-btn" onclick="showVideoInput('eyetracking-url-row')">Paste URL</button>
+            <button class="video-btn" onclick="document.getElementById('eyetracking-file').click()">Upload File</button>
+          </div>
+          <div class="video-url-input" id="eyetracking-url-row" style="display:none">
+            <input type="text" id="eyetracking-url" placeholder="https://youtu.be/tBnUTpJsDyU?si=1_qyZmEqMfNJKRVr"/>
+            <button class="video-btn" onclick="embedModalVideo('eyetracking')">Add</button>
+          </div>
+          <input type="file" id="eyetracking-file" accept="video/*" style="display:none" onchange="handleModalVideoFile(event,'eyetracking')"/>
+        </div>
+        <video id="eyetracking-video-el" controls></video>
+        <iframe id="eyetracking-iframe-el" allowfullscreen></iframe>
+      </div>
+      <div class="modal-desc">
+        <p style="color:var(--accent);font-weight:600;margin-bottom:0.5rem">Python · Computer Vision · Assistive Technology</p>
+        <p>A real-time, vision-based mouse control system enabling users to interact with their computer using only eye movements. Gaze direction moves the cursor; blink gestures trigger clicks — merging computer vision with assistive technology principles.</p>
+
+        <p style="margin-top:1rem;color:var(--text);font-weight:500">Key Features</p>
+        <ul style="list-style:none;padding:0;margin-top:0.5rem">
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">→</span> Real-time facial and eye tracking using MediaPipe FaceMesh</li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">→</span> Gaze-based cursor movement optimized for accuracy and responsiveness</li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">→</span> Blink-based click detection for intuitive, hands-free control</li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">→</span> Built-in PyAutoGUI failsafe for secure program termination</li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">→</span> Resolved real-time frame rate drops and improved system responsiveness</li>
+        </ul>
+
+        <p style="margin-top:1rem;color:var(--text);font-weight:500">Achievements</p>
+        <ul style="list-style:none;padding:0;margin-top:0.5rem">
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">→</span> End-to-end facial landmark tracking pipeline using MediaPipe</li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">→</span> Intuitive blink-detection algorithm for reliable click events</li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">→</span> Enhanced mapping accuracy between webcam coordinates and screen positions</li>
+          <li style="color:var(--text-muted);font-size:0.88rem;padding:0.25rem 0 0.25rem 1.2rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">→</span> Safety failsafes and graceful exit controls for real-world use</li>
+        </ul>
+
+        <p style="margin-top:1rem;color:var(--text);font-weight:500">Potential Applications</p>
+        <p style="color:var(--text-muted);font-size:0.88rem">Accessibility tools for individuals with mobility impairments, gaze-controlled UI research prototypes, and educational demonstrations in computer vision and ML.</p>
+
+        <p style="margin-top:1rem;color:var(--text);font-weight:500">Installation</p>
+        <code style="display:block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0.75rem 1rem;font-size:0.82rem;color:var(--accent);margin-top:0.4rem">pip install opencv-python mediapipe pyautogui</code>
+
+        <div style="margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="tech-tag">Python</span><span class="tech-tag purple">MediaPipe</span><span class="tech-tag">OpenCV</span><span class="tech-tag purple">PyAutoGUI</span><span class="tech-tag">FaceMesh</span><span class="tech-tag purple">Computer Vision</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Project Modal -->
+<div class="modal-overlay" id="modal-add-project">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Add New Project</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-project')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <div>
+          <label style="font-size:0.78rem;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:0.4rem">Project Title</label>
+          <input type="text" id="new-project-title" placeholder="e.g. JustAir EP Pipeline" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0.6rem 0.8rem;color:var(--text);font-family:var(--body);font-size:0.9rem;outline:none;transition:border-color 0.2s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"/>
+        </div>
+        <div>
+          <label style="font-size:0.78rem;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:0.4rem">Description</label>
+          <textarea id="new-project-desc" rows="3" placeholder="Brief project description..." style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0.6rem 0.8rem;color:var(--text);font-family:var(--body);font-size:0.9rem;outline:none;resize:vertical;transition:border-color 0.2s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        </div>
+        <div>
+          <label style="font-size:0.78rem;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:0.4rem">Tech Tags (comma-separated)</label>
+          <input type="text" id="new-project-tags" placeholder="React, Node.js, MongoDB" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0.6rem 0.8rem;color:var(--text);font-family:var(--body);font-size:0.9rem;outline:none;transition:border-color 0.2s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"/>
+        </div>
+        <div>
+          <label style="font-size:0.78rem;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:0.4rem">Organization / Context</label>
+          <input type="text" id="new-project-org" placeholder="e.g. JustAir, Wayne State, Personal" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0.6rem 0.8rem;color:var(--text);font-family:var(--body);font-size:0.9rem;outline:none;transition:border-color 0.2s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"/>
+        </div>
+        <button class="btn btn-primary" onclick="createProject()" style="align-self:flex-start">Create Project</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-name">Maha Uddin</div>
+  <p>CS @ Wayne State University · Software Developer Intern @ JustAir</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+  </div>
+  <p style="margin-top:1.5rem;font-size:0.75rem">© 2025 Maha Uddin</p>
+</footer>
+
+
+<script>
+const STORE_KEY = 'mahaPortfolio_v1';
+function loadStore(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{};}catch{return{};}}
+function saveStore(d){try{localStorage.setItem(STORE_KEY,JSON.stringify(d));}catch(e){console.warn('Storage:',e.message);}}
+function setStore(k,v){const d=loadStore();d[k]=v;saveStore(d);}
+function fileToBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('fail'));r.readAsDataURL(file);});}
+
+function restoreAll(){
+  const d=loadStore();
+  if(d.profilePhoto){const img=document.getElementById('profilePhoto');img.src=d.profilePhoto;img.classList.add('loaded');document.getElementById('photoPlaceholder').style.display='none';}
+  if(!d.linkedin){d.linkedin='www.linkedin.com/in/maha-uddin-3430a4316';document.getElementById('linkedin-input').value=d.linkedin;document.getElementById('linkedin-link').href=d.linkedin;}
+  if(d.linkedin){document.getElementById('linkedin-input').value=d.linkedin;document.getElementById('linkedin-link').href=d.linkedin.startsWith('http')?d.linkedin:'https://'+d.linkedin;}
+if(!d.github){d.github='https://github.com/wassupitzmaha';document.getElementById('github-input').value=d.github;document.getElementById('github-link').href=d.github;}
+  if(d.github){document.getElementById('github-input').value=d.github;document.getElementById('github-link').href=d.github.startsWith('http')?d.github:'https://'+d.github;}
+  if(!d.mainDemoUrl) _renderMainDemoEmbed('https://youtu.be/giEU2LzeFW0?si=Ytr4rH3QyU4MzCg3');
+  if(!d['video_professionest']) d['video_professionest'] = 'https://youtu.be/_5tOq7kSGsc?si=VP9NVFTQetoQEFNj';
+  if(!d['video_eyetracking']) d['video_eyetracking'] = 'https://youtu.be/tBnUTpJsDyU?si=sWrLHFWonqQ0NdwI';
+  if(d.mainDemoUrl)_renderMainDemoEmbed(d.mainDemoUrl);
+  ['atlas','professionest','eyetracking'].forEach(k=>{if(d['video_'+k])_renderModalEmbed(k,d['video_'+k]);});
+  if(d.customProjects&&d.customProjects.length)d.customProjects.forEach(p=>_buildProjectCard(p));
+}
+
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+async function handlePhotoUpload(e){
+  const file=e.target.files[0];if(!file)return;
+  try{const b64=await fileToBase64(file);setStore('profilePhoto',b64);const img=document.getElementById('profilePhoto');img.src=b64;img.classList.add('loaded');document.getElementById('photoPlaceholder').style.display='none';}
+  catch{showToast('Could not save photo — try a smaller image.');}
+}
+
+function toggleAccordion(btn){btn.closest('.accordion-item').classList.toggle('open');}
+
+function switchTab(btn,tabId){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tool-grid').forEach(g=>g.classList.remove('active'));
+  btn.classList.add('active');document.getElementById(tabId).classList.add('active');
+}
+
+function updateLink(linkId,inputId){
+  const val=document.getElementById(inputId).value.trim();
+  if(!val)return;
+  const link=document.getElementById(linkId);
+  link.href=val.startsWith('http')?val:'https://'+val;
+  setStore(inputId.replace('-input',''),val);
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id);}));
+
+function showVideoInput(rowId){const r=document.getElementById(rowId);r.style.display=r.style.display==='none'?'flex':'none';}
+
+function getEmbedUrl(url){
+  const yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);
+  if(yt)return'https://www.youtube.com/embed/'+yt[1];
+  const loom=url.match(/loom\.com\/share\/([a-zA-Z0-9]+)/);
+  if(loom)return'https://www.loom.com/embed/'+loom[1];
+  return url;
+}
+
+function _renderMainDemoEmbed(url){
+  const eu=getEmbedUrl(url);
+  const c=document.getElementById('mainVideoContainer');
+  c.innerHTML='<iframe src="'+eu+'" allowfullscreen style="width:100%;aspect-ratio:16/9;border-radius:8px;border:none"></iframe>';
+  c.style.display='block';document.getElementById('mainDemoPlaceholder').style.display='none';
+}
+function embedMainVideo(){const url=document.getElementById('mainVideoUrl').value.trim();if(!url)return;setStore('mainDemoUrl',url);_renderMainDemoEmbed(url);}
+function handleMainVideoFile(e){
+  const file=e.target.files[0];if(!file)return;
+  const ou=URL.createObjectURL(file);
+  const c=document.getElementById('mainVideoContainer');
+  c.innerHTML='<video src="'+ou+'" controls style="width:100%;aspect-ratio:16/9;border-radius:8px"></video>';
+  c.style.display='block';document.getElementById('mainDemoPlaceholder').style.display='none';
+  showToast('Playing this session only. For permanent storage, upload to YouTube or Loom and paste the URL.');
+}
+
+function _renderModalEmbed(key,url){
+  const eu=getEmbedUrl(url);
+  const iframe=document.getElementById(key+'-iframe-el');if(!iframe)return;
+  iframe.src=eu;iframe.classList.add('loaded');
+  const ph=document.getElementById(key+'-placeholder');if(ph)ph.style.display='none';
+}
+function embedModalVideo(key){const url=document.getElementById(key+'-url').value.trim();if(!url)return;setStore('video_'+key,url);_renderModalEmbed(key,url);}
+function handleModalVideoFile(e,key){
+  const file=e.target.files[0];if(!file)return;
+  const ou=URL.createObjectURL(file);
+  const v=document.getElementById(key+'-video-el');v.src=ou;v.classList.add('loaded');
+  const ph=document.getElementById(key+'-placeholder');if(ph)ph.style.display='none';
+  showToast('Playing this session only. For permanent storage, upload to YouTube or Loom and paste the URL.');
+}
+
+function addProject(){openModal('modal-add-project');}
+
+function createProject(){
+  const title=document.getElementById('new-project-title').value.trim();
+  const desc=document.getElementById('new-project-desc').value.trim();
+  const tagsRaw=document.getElementById('new-project-tags').value.trim();
+  const org=document.getElementById('new-project-org').value.trim();
+  if(!title){document.getElementById('new-project-title').focus();return;}
+  const project={title,desc,tagsRaw,org,id:'cp-'+Date.now()};
+  const d=loadStore();d.customProjects=d.customProjects||[];d.customProjects.push(project);saveStore(d);
+  _buildProjectCard(project);
+  closeModal('modal-add-project');
+  ['new-project-title','new-project-desc','new-project-tags','new-project-org'].forEach(id=>document.getElementById(id).value='');
+}
+
+function _buildProjectCard(project){
+  const{title,desc,tagsRaw,org,id}=project;
+  const modalId='modal-'+id;
+  const tags=tagsRaw?tagsRaw.split(',').map(t=>'<span class="tech-tag">'+t.trim()+'</span>').join(''):'';
+  const orgB=org?'<span style="font-size:0.75rem;color:var(--accent2);font-family:var(--body);font-weight:500">'+org+'</span>':'';
+
+  const card=document.createElement('div');
+  card.className='project-card';
+  card.setAttribute('onclick',"openModal('"+modalId+"')");
+  card.innerHTML='<div class="project-card-video"><div class="video-upload-overlay"><div class="play-icon">&#9654;</div><p style="font-size:0.78rem;color:var(--text-dim);margin:0">'+title+'</p></div></div><div class="project-card-body"><div class="project-card-title">'+title+' '+orgB+'</div><p class="project-card-desc">'+(desc||'Click to view.')+'</p><div class="project-card-tags">'+tags+'</div></div>';
+  const grid=document.getElementById('projectsGrid');
+  grid.insertBefore(card,grid.lastElementChild);
+
+  const modal=document.createElement('div');
+  modal.className='modal-overlay';modal.id=modalId;
+  modal.innerHTML='<div class="modal"><div class="modal-header"><h3>'+title+'</h3><button class="modal-close" onclick="closeModal(\''+modalId+'\')">&#x2715;</button></div><div class="modal-body"><div class="modal-video-area"><div style="display:flex;flex-direction:column;align-items:center;gap:0.75rem;color:var(--text-dim)" id="'+id+'-placeholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg><p style="font-size:0.82rem;margin:0">Add video demo</p><div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center"><button class="video-btn" onclick="showVideoInput(\''+id+'-url-row\')">Paste URL</button><button class="video-btn" onclick="document.getElementById(\''+id+'-file\').click()">Upload File</button></div><div class="video-url-input" id="'+id+'-url-row" style="display:none"><input type="text" id="'+id+'-url" placeholder="YouTube / Loom URL"/><button class="video-btn" onclick="embedCustomVideo(\''+id+'\')">Add</button></div><input type="file" id="'+id+'-file" accept="video/*" style="display:none" onchange="handleCustomFile(event,\''+id+'\')"/></div><video id="'+id+'-video-el" controls style="display:none;width:100%;height:100%;border:none;object-fit:cover"></video><iframe id="'+id+'-iframe-el" allowfullscreen style="display:none;width:100%;height:100%;border:none"></iframe></div><div class="modal-desc"><p>'+(desc||'')+'</p></div></div></div>';
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal(modalId);});
+  document.body.appendChild(modal);
+
+  const sv=loadStore();
+  if(sv['video_'+id])_renderCustomEmbed(id,sv['video_'+id]);
+}
+
+function embedCustomVideo(id){const url=document.getElementById(id+'-url').value.trim();if(!url)return;setStore('video_'+id,url);_renderCustomEmbed(id,url);}
+function _renderCustomEmbed(id,url){
+  const eu=getEmbedUrl(url);
+  const iframe=document.getElementById(id+'-iframe-el');if(!iframe)return;
+  iframe.src=eu;iframe.style.display='block';
+  const ph=document.getElementById(id+'-placeholder');if(ph)ph.style.display='none';
+}
+function handleCustomFile(e,id){
+  const file=e.target.files[0];if(!file)return;
+  const ou=URL.createObjectURL(file);
+  const v=document.getElementById(id+'-video-el');v.src=ou;v.style.display='block';
+  const ph=document.getElementById(id+'-placeholder');if(ph)ph.style.display='none';
+  showToast('Playing this session only. Upload to YouTube or Loom for permanent storage.');
+}
+
+function showToast(msg){
+  let t=document.getElementById('_toast');
+  if(!t){t=document.createElement('div');t.id='_toast';t.style.cssText='position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:0.75rem 1.25rem;font-size:0.82rem;color:var(--text-muted);max-width:420px;text-align:center;z-index:9000;opacity:0;transition:opacity 0.3s,transform 0.3s;pointer-events:none;';document.body.appendChild(t);}
+  t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+  clearTimeout(t._timer);t._timer=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(20px)';},4500);
+}
+
+restoreAll();
+</script>
+</body>
+</html>
